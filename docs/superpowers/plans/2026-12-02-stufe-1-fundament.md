@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ein lauffähiger, installierbarer Planner, in den sich eingeladene Personen per E-Mail-Link anmelden. Der Vorstand verwaltet darin Personen und Zugänge und sieht ein Dashboard-Gerüst im abgenommenen Design.
+**Goal:** Ein lauffähiger Planner im Browser, in den sich eingeladene Personen per E-Mail-Link anmelden. Der Vorstand verwaltet darin Personen und Zugänge und sieht ein Dashboard-Gerüst im abgenommenen Design.
 
 **Architecture:** React-SPA (Vite, TypeScript, Tailwind v4, shadcn/ui) spricht direkt mit Supabase. Rechte werden ausschließlich per Row Level Security in Postgres durchgesetzt. Alles, was den Service-Role-Schlüssel braucht (Einladen), läuft in einer Edge Function. GitHub Actions übernehmen CI, den täglichen Keep-alive-Aufruf und das wöchentliche verschlüsselte Backup. Cloudflare Pages hostet die App.
 
-**Tech Stack:** Node 26 (LTS), Vite 8.3.8, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5 (`@tailwindcss/vite` 4.3.5), shadcn/ui (CLI), react-router 8.5.1, @supabase/supabase-js 2.119.0, Supabase CLI 3.2.0 (lokal mit Docker), Vitest 5.1.0, @testing-library/react 16.3.3, @testing-library/jest-dom 7.0.1, @testing-library/user-event 14.6.12, jsdom 31.0.1, vite-plugin-pwa 2.0.0, @phosphor-icons/react 2.1.10, @fontsource/geist 5.3.0, @fontsource-variable/bricolage-grotesque 5.3.0, Deno (für Edge-Function-Tests), pgTAP über `supabase test db`.
+**Tech Stack:** Node 26 (LTS), Vite 8.3.8, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5 (`@tailwindcss/vite` 4.3.5), shadcn/ui (CLI), react-router 8.5.1, @supabase/supabase-js 2.119.0, Supabase CLI 3.2.0 (lokal mit Docker), Vitest 5.1.0, @testing-library/react 16.3.3, @testing-library/jest-dom 7.0.1, @testing-library/user-event 14.6.12, jsdom 31.0.1, @phosphor-icons/react 2.1.10, @fontsource/geist 5.3.0, @fontsource-variable/bricolage-grotesque 5.3.0, Deno (für Edge-Function-Tests), pgTAP über `supabase test db`.
 
 **Spec:** `docs/superpowers/specs/2026-12-02-vereins-planner-design.md` (Abschnitte 3, 4, 6, 7 „Dashboard“ und „Personen“, 8 Stufe 1, 9). Visuelle Vorlage: `docs/design/canvas/` (Artboards `Login`, `Main`, `Mitwirkende`, `Personen`, `Mobil`, `Sidebar`) und `docs/design/tokens.css`.
 
@@ -39,7 +39,7 @@
 Vereins Planner/
   .nvmrc, package.json, vite.config.ts, tsconfig*.json, eslint.config.js, components.json, index.html
   .github/workflows/ci.yml, keepalive.yml, backup.yml
-  public/icons/ (PWA-Icons), public/_redirects (SPA-Fallback für Cloudflare Pages)
+  public/_redirects (SPA-Fallback für Cloudflare Pages)
   src/
     main.tsx, App.tsx, routes.tsx
     styles/tokens.css            Tokens aus docs/design/tokens.css als Tailwind-@theme + Dunkelmodus
@@ -244,27 +244,10 @@ it('rendert Link mit Icon im eigenen Kreis', () => {
 - [ ] **Step 4:** Tests PASS; manuell lokal: Aufgaben-Zugang einladen, Mail in Mailpit öffnen, Anmeldung zeigt nur „Meine Aufgaben“.
 - [ ] **Step 5: Commit** `git commit -m "Add people management and invitations"`
 
-### Task 8: Installierbare App (PWA)
+### Task 8: Betrieb – CI, Keep-alive, Backup, Deployment, README
 
 **Files:**
-- Modify: `vite.config.ts`
-- Create: `public/icons/icon-192.png`, `public/icons/icon-512.png`, `public/icons/maskable-512.png`, `public/icons/apple-touch-icon.png`, `public/_redirects`
-- Test: `src/pwa.test.ts`
-
-**Interfaces:**
-- Produces: Web-App-Manifest mit `name: "TSV Pilgerzell Planner"`, `short_name: "Planner"`, `lang: "de"`, `start_url: "/"`, `display: "standalone"`, `background_color: "#EEF0F3"`, `theme_color: "#1A2C4E"`, Icons aus `public/icons`. Service Worker per `vite-plugin-pwa` mit `registerType: 'autoUpdate'`; Supabase-Aufrufe (`/rest/`, `/auth/`, `/functions/`) werden nie gecacht. `public/_redirects`: `/* /index.html 200`.
-- Icon: Bordeaux-Quadrat mit weißem „P“ in Bricolage Grotesque wie im Artboard `Sidebar`.
-
-- [ ] **Step 1: Failing Test:** `src/pwa.test.ts` importiert die exportierte Manifest-Konfiguration aus `vite.config.ts` (als benannter Export `manifest`) und prüft `name`, `lang`, `display`, `theme_color` sowie, dass die Runtime-Caching-Regeln keine URL mit `supabase.co` abdecken.
-- [ ] **Step 2:** `npx vitest run src/pwa.test.ts` → FAIL.
-- [ ] **Step 3:** Konfiguration und Icons anlegen.
-- [ ] **Step 4:** Test PASS; `npm run build && npx vite preview`; Lighthouse-Check „Installable“ grün.
-- [ ] **Step 5: Commit** `git commit -m "Make the planner installable as a PWA"`
-
-### Task 9: Betrieb – CI, Keep-alive, Backup, Deployment, README
-
-**Files:**
-- Create: `.github/workflows/ci.yml`, `.github/workflows/keepalive.yml`, `.github/workflows/backup.yml`, `README.md`
+- Create: `.github/workflows/ci.yml`, `.github/workflows/keepalive.yml`, `.github/workflows/backup.yml`, `README.md`, `public/_redirects` (Inhalt `/* /index.html 200`)
 
 **Interfaces:**
 - Consumes: `public.ping()` (Task 3).
@@ -294,4 +277,4 @@ Jede Stufe bekommt einen eigenen Plan, wenn die vorherige läuft. Sie bauen auf 
 4. Spiele: manuelle Pflege, täglicher fussball.de-Import (mit dem Keep-alive zusammengelegt), Spielplan-Abgleich, Spiele planbar.
 5. Sitzungen und Protokolle mit Upload, KI-Auswertung mit Bestätigung, lokaler Entwurfssicherung und KI-Budget von 5 € im Monat.
 6. Chatbot (nur lesend, mit den Rechten des angemeldeten Nutzers).
-7. Benachrichtigungen: Web Push (nur Titel und Fälligkeit) und WhatsApp-Teilen-Knopf.
+7. Benachrichtigungen: E-Mail (nur Titel, Fälligkeit und Link) und WhatsApp-Teilen-Knopf.
