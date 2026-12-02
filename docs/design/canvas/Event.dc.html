@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#EEF0F3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E131C" media="(prefers-color-scheme: dark)">
+<title>Event Weihnachtsfeier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>:root{--font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--font-text:"Geist",ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.32,.72,0,1);--bg:#EEF0F3;--surface:#FBFBFC;--tint:#F2F4F7;--track:#E4E8EE;--ink:#151A23;--ink-2:#2B3240;--heading:#14233F;--muted:#586071;--faint:#6B7383;--line:rgba(20,35,63,.09);--line-soft:rgba(20,35,63,.06);--line-strong:rgba(20,35,63,.2);--nav-bg:#1A2C4E;--navy:#1A2C4E;--navy-2:#2A4170;--navy-line:rgba(201,209,224,.16);--navy-tint:#E3E8F1;--on-navy-muted:#BCC6D9;--on-dark:#FBFBFC;--accent:#8A2545;--accent-hover:#741D39;--accent-text:#8A2545;--accent-strong:#6B1A35;--accent-tint:#F5E4EA;--accent-wash:#FAF1F4;--accent-line:#E5B6C6;--ok:#2F6B4F;--ok-tint:#E1EFE7;--ok-deep:#0B3B1E;--warn:#7A5410;--warn-tint:#FCEFD3;--warn-line:#D9A441;--focus:#1A2C4E;--bezel:0 0 0 1px rgba(20,35,63,.07),0 0 0 5px rgba(20,35,63,.028),inset 0 1px 0 rgba(255,255,255,.9),0 22px 44px -30px rgba(26,44,78,.32);--bezel-sm:0 0 0 1px rgba(20,35,63,.07),inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px -20px rgba(26,44,78,.3);--r-card:22px;--r-inner:14px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D121B;--surface:#151C28;--tint:#1B2331;--track:#263042;--ink:#E6EAF1;--ink-2:#C7CEDA;--heading:#F0F3F8;--muted:#9AA3B4;--faint:#8A93A4;--line:rgba(220,230,245,.09);--line-soft:rgba(220,230,245,.06);--line-strong:rgba(220,230,245,.2);--nav-bg:#0A0F18;--navy:#33528A;--navy-2:#2E4571;--navy-tint:#1D2840;--on-navy-muted:#AEB9CE;--accent:#A8355A;--accent-hover:#B94468;--accent-text:#F193B0;--accent-strong:#F5AEC4;--accent-tint:#3A1B28;--accent-wash:#2A1720;--accent-line:#6C2C44;--ok:#86CDA8;--ok-tint:#15302A;--ok-deep:#C2EAD3;--warn:#F0C46A;--warn-tint:#372B11;--warn-line:#8A6A24;--focus:#9FB6E2;--bezel:0 0 0 1px rgba(220,230,245,.08),0 0 0 5px rgba(220,230,245,.022),inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -30px rgba(0,0,0,.7);--bezel-sm:0 0 0 1px rgba(220,230,245,.08),inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px -20px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D121B;--surface:#151C28;--tint:#1B2331;--track:#263042;--ink:#E6EAF1;--ink-2:#C7CEDA;--heading:#F0F3F8;--muted:#9AA3B4;--faint:#8A93A4;--line:rgba(220,230,245,.09);--line-soft:rgba(220,230,245,.06);--line-strong:rgba(220,230,245,.2);--nav-bg:#0A0F18;--navy:#33528A;--navy-2:#2E4571;--navy-tint:#1D2840;--on-navy-muted:#AEB9CE;--accent:#A8355A;--accent-hover:#B94468;--accent-text:#F193B0;--accent-strong:#F5AEC4;--accent-tint:#3A1B28;--accent-wash:#2A1720;--accent-line:#6C2C44;--ok:#86CDA8;--ok-tint:#15302A;--ok-deep:#C2EAD3;--warn:#F0C46A;--warn-tint:#372B11;--warn-line:#8A6A24;--focus:#9FB6E2;--bezel:0 0 0 1px rgba(220,230,245,.08),0 0 0 5px rgba(220,230,245,.022),inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -30px rgba(0,0,0,.7);--bezel-sm:0 0 0 1px rgba(220,230,245,.08),inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px -20px rgba(0,0,0,.7);color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-text);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
+p{text-wrap:pretty}
+a,button,input,label,select,textarea,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button,label,select,input,textarea{transition:background-color .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease)}
+a:active,button:active{transform:scale(.98)}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+select,input,textarea{background-color:var(--surface);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--faint);opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:30;background:var(--surface);color:var(--heading);padding:12px 18px;border-radius:999px;box-shadow:var(--bezel);font-weight:600;text-decoration:none}
+.skip:focus{top:16px}
+.rail{flex:1 1 220px;max-width:276px;padding:12px 0 12px 12px;box-sizing:border-box;align-self:flex-start;position:sticky;top:0}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 6px 0 20px;border-radius:999px;border:0;background:var(--accent);color:var(--on-dark);font:600 15px var(--font-text);text-decoration:none;cursor:pointer;white-space:nowrap}
+.cta:hover{background:var(--accent-hover);color:var(--on-dark)}
+.cta-i{width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;transition:transform .5s var(--ease)}
+.cta:hover .cta-i{transform:translate(2px,-1px) scale(1.05)}
+.dock{margin:0 14px 14px;padding:6px;border-radius:999px;display:flex;justify-content:space-between;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--bezel)}
+.dock .tab{border-radius:999px;padding:4px 6px;flex:1}
+.dock .tab[aria-current="page"]{background:var(--accent-tint);color:var(--accent-text);font-weight:600}
+@media (prefers-reduced-transparency:reduce){.dock{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-motion:no-preference){main>*{animation:rise .9s var(--ease) both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(n+5){animation-delay:.2s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<style>
+body{margin:0;background:var(--bg)}
+a{color:var(--accent-text)}a:hover{color:var(--accent-strong)}
+
+.card{background:var(--surface);border: 0; border-radius: var(--r-card); box-shadow: var(--bezel);padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.h2{margin:0;font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--heading)}
+.item{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--line-soft)}
+.av{width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+.btn{min-height:40px;padding:0 14px;border-radius:999px;font:500 13px var(--font-text);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.done{flex:1;color:var(--faint);text-decoration:line-through}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100dvh; font-family: var(--font-text); color: var(--ink); background: var(--bg)">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <div class="rail"><dc-import name="Sidebar" active="termine" hint-size="100%,900px"></dc-import></div>
+
+  <main id="inhalt" style="flex: 999 1 560px; min-width: 0; padding: 32px clamp(16px, 3vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <a href="Events.dc.html" style="font-size: 14px; text-decoration: none">Zurück zu Termine</a>
+        <h1 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 32px; color: var(--heading)">Weihnachtsfeier</h1>
+        <span style="font-size: 14px; color: var(--muted)">Samstag, 12. Dezember, ab 18:00 im Vereinsheim. Verantwortlich: Christian</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <a href="EventNeu.dc.html" class="btn" style="border: 1px solid var(--line-strong); background: var(--surface); color: var(--heading); min-height: 44px">Bearbeiten</a>
+        <button type="button" class="btn" style="border: 0; background: #25D366; color: var(--ok-deep); min-height: 44px">In WhatsApp teilen</button>
+      </div>
+    </header>
+
+    <div role="note" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--accent-tint); border-radius: 14px; padding: 14px 16px; color: var(--accent-strong)">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M235.07,189.09,147.61,37.22h0a22.75,22.75,0,0,0-39.22,0L20.93,189.09a21.53,21.53,0,0,0,0,21.72A22.35,22.35,0,0,0,40.55,222h174.9a22.35,22.35,0,0,0,19.6-11.19A21.53,21.53,0,0,0,235.07,189.09ZM224.66,204.8a10.46,10.46,0,0,1-9.21,5.2H40.55a10.46,10.46,0,0,1-9.21-5.2,9.51,9.51,0,0,1,0-9.72L118.79,43.21a10.75,10.75,0,0,1,18.42,0l87.46,151.87A9.51,9.51,0,0,1,224.66,204.8ZM122,144V104a6,6,0,0,1,12,0v40a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,180Z"/></svg>
+      <span style="flex: 1 1 240px; font-size: 14px">Am selben Tag spielen die 2. Herren um 14:00 zu Hause auf Platz 1.</span>
+      <a href="Spiel.dc.html" style="font-size: 14px; font-weight: 500">Zum Spiel</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start">
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center"><h2 class="h2">Aufgaben</h2><a href="AufgabeNeu.dc.html" class="btn" style="border: 1px solid var(--line-strong); background: var(--surface); color: var(--heading)">Aufgabe anlegen</a></div>
+        <label class="item"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--accent)"><span class="done">Vereinsheim reservieren</span><span class="av" style="background: var(--navy-tint); color: var(--heading)">VO</span></label>
+        <label class="item"><input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent)"><span style="flex: 1">Glühweinstand organisieren</span><span class="av" style="background: var(--accent-tint); color: var(--accent-strong)">CS</span></label>
+        <label class="item"><input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent)"><span style="flex: 1">Tombola-Preise sammeln</span><span style="font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--warn-tint); color: var(--warn)">niemand</span></label>
+        <label class="item"><input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent)"><span style="flex: 1">Aufbau ab 16:00, nach dem Spiel</span><span class="av" style="background: var(--ok-tint); color: var(--ok)">HE</span></label>
+      </section>
+
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">Einkaufsliste</h2><span style="font-size: 13px; color: var(--muted)">7 von 18 besorgt</span></div>
+        <div role="img" aria-label="7 von 18 besorgt" style="height: 8px; border-radius: 999px; background: var(--track)"><div style="width: 39%; height: 8px; border-radius: 999px; background: var(--accent)"></div></div>
+        <label class="item"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--accent)"><span class="done">Glühwein</span><span style="font-size: 13px; color: var(--faint)">30 l</span></label>
+        <label class="item"><input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent)"><span style="flex: 1">Becher (Mehrweg)</span><span style="font-size: 13px; color: var(--muted)">200 Stück, CS</span></label>
+        <label class="item"><input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent)"><span style="flex: 1">Lebkuchen und Plätzchen</span><span style="font-size: 13px; color: var(--muted)">10 kg, HE</span></label>
+        <label class="item"><input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent)"><span style="flex: 1">Grillkohle</span><span style="font-size: 13px; color: var(--muted)">3 Sack</span></label>
+        <form style="display: flex; gap: 8px; padding-top: 8px">
+          <label for="neu" style="position: absolute; left: -9999px">Neue Position</label>
+          <input id="neu" name="position" type="text" autocomplete="off" placeholder="z. B. Servietten, 500 Stück…" style="flex: 1; min-width: 0; min-height: 40px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 12px; font: 14px var(--font-text)">
+          <button type="submit" class="btn" style="border: 0; background: var(--navy); color: var(--on-dark)">Hinzufügen</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center"><h2 class="h2">Beteiligte</h2><a href="Personen.dc.html" class="btn" style="border: 0; background: var(--accent); color: var(--on-dark)">Person einladen</a></div>
+        <div class="item"><span class="av" style="background: var(--accent-tint); color: var(--accent-strong)">CS</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 500">Christian</span><span style="font-size: 12px; color: var(--muted)">Vorstand, verantwortlich</span></span></div>
+        <div class="item"><span class="av" style="background: var(--navy-tint); color: var(--heading)">VO</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 500">[Vorstandsmitglied]</span><span style="font-size: 12px; color: var(--muted)">Vorstand</span></span></div>
+        <div class="item"><span class="av" style="background: var(--ok-tint); color: var(--ok)">HE</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 500">[Helfer]</span><span style="font-size: 12px; color: var(--muted)">Mitwirkend, sieht nur dieses Event</span></span></div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

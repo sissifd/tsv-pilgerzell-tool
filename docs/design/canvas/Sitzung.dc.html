@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#EEF0F3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E131C" media="(prefers-color-scheme: dark)">
+<title>Vorstandssitzung mit KI-Auswertung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>:root{--font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--font-text:"Geist",ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.32,.72,0,1);--bg:#EEF0F3;--surface:#FBFBFC;--tint:#F2F4F7;--track:#E4E8EE;--ink:#151A23;--ink-2:#2B3240;--heading:#14233F;--muted:#586071;--faint:#6B7383;--line:rgba(20,35,63,.09);--line-soft:rgba(20,35,63,.06);--line-strong:rgba(20,35,63,.2);--nav-bg:#1A2C4E;--navy:#1A2C4E;--navy-2:#2A4170;--navy-line:rgba(201,209,224,.16);--navy-tint:#E3E8F1;--on-navy-muted:#BCC6D9;--on-dark:#FBFBFC;--accent:#8A2545;--accent-hover:#741D39;--accent-text:#8A2545;--accent-strong:#6B1A35;--accent-tint:#F5E4EA;--accent-wash:#FAF1F4;--accent-line:#E5B6C6;--ok:#2F6B4F;--ok-tint:#E1EFE7;--ok-deep:#0B3B1E;--warn:#7A5410;--warn-tint:#FCEFD3;--warn-line:#D9A441;--focus:#1A2C4E;--bezel:0 0 0 1px rgba(20,35,63,.07),0 0 0 5px rgba(20,35,63,.028),inset 0 1px 0 rgba(255,255,255,.9),0 22px 44px -30px rgba(26,44,78,.32);--bezel-sm:0 0 0 1px rgba(20,35,63,.07),inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px -20px rgba(26,44,78,.3);--r-card:22px;--r-inner:14px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D121B;--surface:#151C28;--tint:#1B2331;--track:#263042;--ink:#E6EAF1;--ink-2:#C7CEDA;--heading:#F0F3F8;--muted:#9AA3B4;--faint:#8A93A4;--line:rgba(220,230,245,.09);--line-soft:rgba(220,230,245,.06);--line-strong:rgba(220,230,245,.2);--nav-bg:#0A0F18;--navy:#33528A;--navy-2:#2E4571;--navy-tint:#1D2840;--on-navy-muted:#AEB9CE;--accent:#A8355A;--accent-hover:#B94468;--accent-text:#F193B0;--accent-strong:#F5AEC4;--accent-tint:#3A1B28;--accent-wash:#2A1720;--accent-line:#6C2C44;--ok:#86CDA8;--ok-tint:#15302A;--ok-deep:#C2EAD3;--warn:#F0C46A;--warn-tint:#372B11;--warn-line:#8A6A24;--focus:#9FB6E2;--bezel:0 0 0 1px rgba(220,230,245,.08),0 0 0 5px rgba(220,230,245,.022),inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -30px rgba(0,0,0,.7);--bezel-sm:0 0 0 1px rgba(220,230,245,.08),inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px -20px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D121B;--surface:#151C28;--tint:#1B2331;--track:#263042;--ink:#E6EAF1;--ink-2:#C7CEDA;--heading:#F0F3F8;--muted:#9AA3B4;--faint:#8A93A4;--line:rgba(220,230,245,.09);--line-soft:rgba(220,230,245,.06);--line-strong:rgba(220,230,245,.2);--nav-bg:#0A0F18;--navy:#33528A;--navy-2:#2E4571;--navy-tint:#1D2840;--on-navy-muted:#AEB9CE;--accent:#A8355A;--accent-hover:#B94468;--accent-text:#F193B0;--accent-strong:#F5AEC4;--accent-tint:#3A1B28;--accent-wash:#2A1720;--accent-line:#6C2C44;--ok:#86CDA8;--ok-tint:#15302A;--ok-deep:#C2EAD3;--warn:#F0C46A;--warn-tint:#372B11;--warn-line:#8A6A24;--focus:#9FB6E2;--bezel:0 0 0 1px rgba(220,230,245,.08),0 0 0 5px rgba(220,230,245,.022),inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -30px rgba(0,0,0,.7);--bezel-sm:0 0 0 1px rgba(220,230,245,.08),inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px -20px rgba(0,0,0,.7);color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-text);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
+p{text-wrap:pretty}
+a,button,input,label,select,textarea,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button,label,select,input,textarea{transition:background-color .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease)}
+a:active,button:active{transform:scale(.98)}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+select,input,textarea{background-color:var(--surface);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--faint);opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:30;background:var(--surface);color:var(--heading);padding:12px 18px;border-radius:999px;box-shadow:var(--bezel);font-weight:600;text-decoration:none}
+.skip:focus{top:16px}
+.rail{flex:1 1 220px;max-width:276px;padding:12px 0 12px 12px;box-sizing:border-box;align-self:flex-start;position:sticky;top:0}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 6px 0 20px;border-radius:999px;border:0;background:var(--accent);color:var(--on-dark);font:600 15px var(--font-text);text-decoration:none;cursor:pointer;white-space:nowrap}
+.cta:hover{background:var(--accent-hover);color:var(--on-dark)}
+.cta-i{width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;transition:transform .5s var(--ease)}
+.cta:hover .cta-i{transform:translate(2px,-1px) scale(1.05)}
+.dock{margin:0 14px 14px;padding:6px;border-radius:999px;display:flex;justify-content:space-between;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--bezel)}
+.dock .tab{border-radius:999px;padding:4px 6px;flex:1}
+.dock .tab[aria-current="page"]{background:var(--accent-tint);color:var(--accent-text);font-weight:600}
+@media (prefers-reduced-transparency:reduce){.dock{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-motion:no-preference){main>*{animation:rise .9s var(--ease) both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(n+5){animation-delay:.2s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<style>
+body{margin:0;background:var(--bg)}
+a{color:var(--accent-text)}a:hover{color:var(--accent-strong)}
+
+.sug{background:var(--surface);border: 0; border-radius: var(--r-inner); box-shadow: var(--bezel-sm);padding:14px;display:flex;flex-direction:column;gap:10px}
+.btn{min-height:40px;padding:0 14px;border-radius:999px;font:500 13px var(--font-text);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.sel{min-height:40px;border:1px solid var(--line-strong);border-radius: 12px;padding:0 10px;font:14px var(--font-text);background:var(--surface);color:var(--ink);margin-top:4px}
+.lbl{font-size:12px;color:var(--muted);display:flex;flex-direction:column}
+.top h2{margin:0;font-size:17px;color:var(--heading)}
+.top p{margin:0;line-height:1.65}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100dvh; font-family: var(--font-text); color: var(--ink); background: var(--bg)">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <div class="rail"><dc-import name="Sidebar" active="sitzungen" hint-size="100%,900px"></dc-import></div>
+
+  <main id="inhalt" style="flex: 999 1 560px; min-width: 0; padding: 32px clamp(16px, 3vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <a href="Sitzungen.dc.html" style="font-size: 14px; text-decoration: none">Zurück zu Sitzungen</a>
+        <h1 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 32px; color: var(--heading)">Vorstandssitzung 25. November</h1>
+        <span style="font-size: 14px; color: var(--muted)">Vereinsheim, 6 Teilnehmende, Protokoll: [Schriftführung]</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <a href="ProtokollUpload.dc.html" class="btn" style="border: 1px solid var(--line-strong); background: var(--surface); color: var(--heading); min-height: 44px">Datei hochladen</a>
+        <button type="button" class="btn" style="border: 0; background: #25D366; color: var(--ok-deep); min-height: 44px">In WhatsApp teilen</button>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section aria-label="Protokoll" style="flex: 3 1 420px; min-width: 0; background: var(--surface); border: 0; border-radius: var(--r-card); box-shadow: var(--bezel); padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft)">
+          <button type="button" class="btn" aria-label="Fett" style="border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 700; min-width: 40px; justify-content: center">B</button>
+          <button type="button" class="btn" style="border: 1px solid var(--line); background: var(--bg); color: var(--ink)">Aufzählung</button>
+          <button type="button" class="btn" style="border: 1px solid var(--line); background: var(--bg); color: var(--ink)">Tagesordnungspunkt</button>
+          <span style="margin-left: auto; font-size: 13px; color: var(--ok)">Gespeichert</span>
+        </div>
+        <div class="top" style="display: flex; flex-direction: column; gap: 6px">
+          <h2>TOP 1: Weihnachtsfeier</h2>
+          <p>Termin 12.12. im Vereinsheim bestätigt. Am selben Tag Heimspiel der 2. Herren, Beginn der Feier daher erst 18:00. Christian übernimmt den Glühweinstand, Einkauf über den Getränkemarkt wie letztes Jahr. Für die Tombola sucht noch jemand Preise.</p>
+        </div>
+        <div class="top" style="display: flex; flex-direction: column; gap: 6px">
+          <h2>TOP 2: Flutlicht Platz 1</h2>
+          <p>Zwei Strahler defekt. Beschluss: Reparatur vor Beginn der Rückrunde. Der Kassenwart holt bis Monatsende zwei Angebote ein.</p>
+        </div>
+        <div class="top" style="display: flex; flex-direction: column; gap: 6px">
+          <h2>TOP 3: Hallenzeiten Januar</h2>
+          <p>Hallenzeiten mit der Gemeinde geklärt. Die Jugendleitung plant ein Hallenturnier am 10.1. und meldet sich wegen Helfern.</p>
+        </div>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--navy); color: var(--on-dark); font: 600 14px var(--font-text); cursor: pointer">Mit KI auswerten</button>
+      </section>
+
+      <aside aria-label="KI-Auswertung" style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: var(--navy); color: var(--on-dark); border-radius: var(--r-card); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 600">Zusammenfassung</h2>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--heading)">Weihnachtsfeier am 12.12. ab 18:00 bestätigt. Das Flutlicht wird vor der Rückrunde repariert. Hallenturnier der Jugend am 10.1. in Planung.</p>
+          <div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--heading)">
+            <span style="font-weight: 600; color: var(--on-dark)">Beschlüsse</span>
+            <span>Reparatur Flutlicht vor der Rückrunde</span>
+            <span>Feierbeginn 18:00 wegen Heimspiel</span>
+          </div>
+          <span style="font-size: 12px; color: var(--on-navy-muted)">Von der KI erstellt. Bitte prüfen.</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <h2 style="margin: 0; font-family: var(--font-display); font-size: 19px; color: var(--heading)">Aufgabenvorschläge (3)</h2>
+          <button type="button" class="btn" style="border: 0; background: var(--accent); color: var(--on-dark)">Alle übernehmen</button>
+        </div>
+
+        <div class="sug">
+          <span style="font-weight: 600">Glühweinstand organisieren</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <label class="lbl">Zuständig<select class="sel"><option>Christian</option></select></label>
+            <label class="lbl">Fällig<input class="sel" type="text" value="11.12." style="width: 90px"></label>
+            <label class="lbl">Gehört zu<select class="sel"><option>Weihnachtsfeier</option></select></label>
+          </div>
+          <div style="display: flex; gap: 8px"><button type="button" class="btn" style="border: 0; background: var(--navy); color: var(--on-dark)">Übernehmen</button><button type="button" class="btn" style="border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted)">Verwerfen</button></div>
+        </div>
+
+        <div class="sug">
+          <span style="font-weight: 600">Zwei Angebote Flutlicht-Reparatur einholen</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <label class="lbl">Zuständig<select class="sel"><option>[Kassenwart]</option></select></label>
+            <label class="lbl">Fällig<input class="sel" type="text" value="30.11." style="width: 90px"></label>
+          </div>
+          <div style="display: flex; gap: 8px"><button type="button" class="btn" style="border: 0; background: var(--navy); color: var(--on-dark)">Übernehmen</button><button type="button" class="btn" style="border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted)">Verwerfen</button></div>
+        </div>
+
+        <div class="sug" style="border-color: var(--warn-line); background: var(--warn-tint)">
+          <span style="font-weight: 600">Tombola-Preise sammeln</span>
+          <span style="font-size: 13px; line-height: 1.5; color: var(--warn)">Im Protokoll steht niemand dafür. Ordne eine Person zu oder übernimm es als offenen Punkt.</span>
+          <label class="lbl">Zuständig<select class="sel"><option>Niemand (offener Punkt)</option></select></label>
+          <div style="display: flex; gap: 8px"><button type="button" class="btn" style="border: 0; background: var(--navy); color: var(--on-dark)">Übernehmen</button><button type="button" class="btn" style="border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted)">Verwerfen</button></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

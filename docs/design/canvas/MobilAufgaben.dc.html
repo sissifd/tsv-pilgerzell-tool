@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#EEF0F3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E131C" media="(prefers-color-scheme: dark)">
+<title>Aufgaben Handy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>:root{--font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--font-text:"Geist",ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.32,.72,0,1);--bg:#EEF0F3;--surface:#FBFBFC;--tint:#F2F4F7;--track:#E4E8EE;--ink:#151A23;--ink-2:#2B3240;--heading:#14233F;--muted:#586071;--faint:#6B7383;--line:rgba(20,35,63,.09);--line-soft:rgba(20,35,63,.06);--line-strong:rgba(20,35,63,.2);--nav-bg:#1A2C4E;--navy:#1A2C4E;--navy-2:#2A4170;--navy-line:rgba(201,209,224,.16);--navy-tint:#E3E8F1;--on-navy-muted:#BCC6D9;--on-dark:#FBFBFC;--accent:#8A2545;--accent-hover:#741D39;--accent-text:#8A2545;--accent-strong:#6B1A35;--accent-tint:#F5E4EA;--accent-wash:#FAF1F4;--accent-line:#E5B6C6;--ok:#2F6B4F;--ok-tint:#E1EFE7;--ok-deep:#0B3B1E;--warn:#7A5410;--warn-tint:#FCEFD3;--warn-line:#D9A441;--focus:#1A2C4E;--bezel:0 0 0 1px rgba(20,35,63,.07),0 0 0 5px rgba(20,35,63,.028),inset 0 1px 0 rgba(255,255,255,.9),0 22px 44px -30px rgba(26,44,78,.32);--bezel-sm:0 0 0 1px rgba(20,35,63,.07),inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px -20px rgba(26,44,78,.3);--r-card:22px;--r-inner:14px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D121B;--surface:#151C28;--tint:#1B2331;--track:#263042;--ink:#E6EAF1;--ink-2:#C7CEDA;--heading:#F0F3F8;--muted:#9AA3B4;--faint:#8A93A4;--line:rgba(220,230,245,.09);--line-soft:rgba(220,230,245,.06);--line-strong:rgba(220,230,245,.2);--nav-bg:#0A0F18;--navy:#33528A;--navy-2:#2E4571;--navy-tint:#1D2840;--on-navy-muted:#AEB9CE;--accent:#A8355A;--accent-hover:#B94468;--accent-text:#F193B0;--accent-strong:#F5AEC4;--accent-tint:#3A1B28;--accent-wash:#2A1720;--accent-line:#6C2C44;--ok:#86CDA8;--ok-tint:#15302A;--ok-deep:#C2EAD3;--warn:#F0C46A;--warn-tint:#372B11;--warn-line:#8A6A24;--focus:#9FB6E2;--bezel:0 0 0 1px rgba(220,230,245,.08),0 0 0 5px rgba(220,230,245,.022),inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -30px rgba(0,0,0,.7);--bezel-sm:0 0 0 1px rgba(220,230,245,.08),inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px -20px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D121B;--surface:#151C28;--tint:#1B2331;--track:#263042;--ink:#E6EAF1;--ink-2:#C7CEDA;--heading:#F0F3F8;--muted:#9AA3B4;--faint:#8A93A4;--line:rgba(220,230,245,.09);--line-soft:rgba(220,230,245,.06);--line-strong:rgba(220,230,245,.2);--nav-bg:#0A0F18;--navy:#33528A;--navy-2:#2E4571;--navy-tint:#1D2840;--on-navy-muted:#AEB9CE;--accent:#A8355A;--accent-hover:#B94468;--accent-text:#F193B0;--accent-strong:#F5AEC4;--accent-tint:#3A1B28;--accent-wash:#2A1720;--accent-line:#6C2C44;--ok:#86CDA8;--ok-tint:#15302A;--ok-deep:#C2EAD3;--warn:#F0C46A;--warn-tint:#372B11;--warn-line:#8A6A24;--focus:#9FB6E2;--bezel:0 0 0 1px rgba(220,230,245,.08),0 0 0 5px rgba(220,230,245,.022),inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -30px rgba(0,0,0,.7);--bezel-sm:0 0 0 1px rgba(220,230,245,.08),inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px -20px rgba(0,0,0,.7);color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-text);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
+p{text-wrap:pretty}
+a,button,input,label,select,textarea,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button,label,select,input,textarea{transition:background-color .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease)}
+a:active,button:active{transform:scale(.98)}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+select,input,textarea{background-color:var(--surface);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--faint);opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:30;background:var(--surface);color:var(--heading);padding:12px 18px;border-radius:999px;box-shadow:var(--bezel);font-weight:600;text-decoration:none}
+.skip:focus{top:16px}
+.rail{flex:1 1 220px;max-width:276px;padding:12px 0 12px 12px;box-sizing:border-box;align-self:flex-start;position:sticky;top:0}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 6px 0 20px;border-radius:999px;border:0;background:var(--accent);color:var(--on-dark);font:600 15px var(--font-text);text-decoration:none;cursor:pointer;white-space:nowrap}
+.cta:hover{background:var(--accent-hover);color:var(--on-dark)}
+.cta-i{width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;transition:transform .5s var(--ease)}
+.cta:hover .cta-i{transform:translate(2px,-1px) scale(1.05)}
+.dock{margin:0 14px 14px;padding:6px;border-radius:999px;display:flex;justify-content:space-between;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--bezel)}
+.dock .tab{border-radius:999px;padding:4px 6px;flex:1}
+.dock .tab[aria-current="page"]{background:var(--accent-tint);color:var(--accent-text);font-weight:600}
+@media (prefers-reduced-transparency:reduce){.dock{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-motion:no-preference){main>*{animation:rise .9s var(--ease) both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(n+5){animation-delay:.2s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<style>
+body{margin:0}
+a{color:var(--accent-text)}
+
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);text-decoration:none;min-width:56px;min-height:44px;justify-content:center}
+.t{display:flex;align-items:center;gap:12px;background:var(--surface);border: 0; border-radius: var(--r-inner); box-shadow: var(--bezel-sm);padding:12px 14px;min-height:44px}
+.t input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.s{font-size:12px;color:var(--muted)}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--heading);font:500 13px var(--font-text)}
+.pill[aria-pressed="true"]{background:var(--navy);color:var(--on-dark);border-color:var(--navy)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); font-family: var(--font-text); color: var(--ink); display: flex; flex-direction: column; overflow: hidden">
+  <header style="padding: 24px 20px 12px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-family: var(--font-display); font-size: 28px; color: var(--heading)">Aufgaben</h1>
+      <a href="AufgabeNeu.dc.html" aria-label="Aufgabe anlegen" style="width: 44px; height: 44px; border-radius: 999px; background: var(--accent); color: var(--on-dark); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 24px">+</a>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button type="button" class="pill" aria-pressed="true">Meine</button>
+      <button type="button" class="pill" aria-pressed="false">Alle</button>
+      <button type="button" class="pill" aria-pressed="false">Ohne Zuständigkeit</button>
+    </div>
+  </header>
+
+  <main id="inhalt" style="flex: 1; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+    <h2 style="margin: 8px 0 0; font-size: 13px; color: var(--accent-text)">Überfällig</h2>
+    <label class="t" style="border-color: var(--accent-line)"><input type="checkbox"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 500">Angebot Flutlicht-Reparatur einholen</span><span class="s" style="color: var(--accent-text)">seit 30.11.</span></span></label>
+    <h2 style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">Diese Woche</h2>
+    <label class="t"><input type="checkbox"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 500">Kassendienst Heimspiel einteilen</span><span class="s">Do 3.12., 1. Herren</span></span></label>
+    <h2 style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">Später</h2>
+    <label class="t"><input type="checkbox"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 500">Glühweinstand organisieren</span><span class="s">Fr 11.12., Weihnachtsfeier</span></span></label>
+    <h2 style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">Erledigt</h2>
+    <label class="t" style="opacity: .7"><input type="checkbox" checked><span style="flex: 1; color: var(--faint); text-decoration: line-through">Vereinsheim reservieren</span></label>
+  </main>
+
+  <nav aria-label="Hauptnavigation" class="dock">
+    <a class="tab" href="Mobil.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M217.9,110.1l-80-80a14,14,0,0,0-19.8,0l-80,80A13.92,13.92,0,0,0,34,120v96a6,6,0,0,0,6,6h64a6,6,0,0,0,6-6V158h36v58a6,6,0,0,0,6,6h64a6,6,0,0,0,6-6V120A13.92,13.92,0,0,0,217.9,110.1ZM210,210H158V152a6,6,0,0,0-6-6H104a6,6,0,0,0-6,6v58H46V120a2,2,0,0,1,.58-1.42l80-80a2,2,0,0,1,2.84,0l80,80A2,2,0,0,1,210,120Z"/></svg>Übersicht</a>
+    <a class="tab" href="MobilAufgaben.dc.html" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M172.24,99.76a6,6,0,0,1,0,8.48l-56,56a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L112,151.51l51.76-51.75A6,6,0,0,1,172.24,99.76ZM222,48V208a14,14,0,0,1-14,14H48a14,14,0,0,1-14-14V48A14,14,0,0,1,48,34H208A14,14,0,0,1,222,48Zm-12,0a2,2,0,0,0-2-2H48a2,2,0,0,0-2,2V208a2,2,0,0,0,2,2H208a2,2,0,0,0,2-2Z"/></svg>Aufgaben</a>
+    <a class="tab" href="MobilEvent.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Z"/></svg>Termine</a>
+    <a class="tab" href="MobilEinkauf.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M228.61,60.16A6,6,0,0,0,224,58H61L54.63,22.93A6,6,0,0,0,48.73,18H24a6,6,0,0,0,0,12H43.72L69.53,171.94a21.93,21.93,0,0,0,6.24,11.77A26,26,0,1,0,113.89,190h52.22A26,26,0,1,0,188,178H91.17a10,10,0,0,1-9.84-8.21L77.73,150H196.1a22,22,0,0,0,21.65-18.06L229.9,65.07A6,6,0,0,0,228.61,60.16ZM106,204a14,14,0,1,1-14-14A14,14,0,0,1,106,204Zm96,0a14,14,0,1,1-14-14A14,14,0,0,1,202,204Zm3.94-74.21A10,10,0,0,1,196.1,138H75.55L63.19,70H216.81Z"/></svg>Einkauf</a>
+    <a class="tab" href="MobilAssistent.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M166,112a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,112Zm-6,26H96a6,6,0,0,0,0,12h64a6,6,0,0,0,0-12Zm70-10A102,102,0,0,1,79.31,217.65L44.44,229.27a14,14,0,0,1-17.71-17.71l11.62-34.87A102,102,0,1,1,230,128Zm-12,0A90,90,0,1,0,50.08,173.06a6,6,0,0,1,.5,4.91L38.12,215.35a2,2,0,0,0,2.53,2.53L78,205.42a6.2,6.2,0,0,1,1.9-.31,6.09,6.09,0,0,1,3,.81A90,90,0,0,0,218,128Z"/></svg>Assistent</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
