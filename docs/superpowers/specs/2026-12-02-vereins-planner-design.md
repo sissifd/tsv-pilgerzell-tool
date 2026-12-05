@@ -22,8 +22,8 @@ Kernidee: Auf einen Blick sehen, **was als Nächstes ansteht** (Spiele, Events),
 - **Sitzungsprotokolle**: in der App mitschreiben oder hochladen (Word, PDF, Foto handschriftlicher Notizen).
 - **KI-Auswertung von Protokollen**: Zusammenfassung, Beschlüsse, offene Punkte, **Aufgabenvorschläge mit Personenzuordnung** – ein Vorstandsmitglied bestätigt sie, bevor sie angelegt werden.
 - **Chatbot** im Planner, der Fragen zum aktuellen Vereinsstand beantwortet (nur lesend).
-- **Benachrichtigungen**: Web-Push bei Aufgabenzuweisung und nahender Fälligkeit; „In WhatsApp teilen“-Knopf an Protokollen, Aufgaben, Events und Einkaufslisten.
-- **Nutzbar auf Tablet/Rechner** (Hauptnutzung in der Sitzung) **und Handy** (nachschauen, abhaken), installierbar als PWA.
+- **Benachrichtigungen**: E-Mail bei Aufgabenzuweisung und nahender Fälligkeit; „In WhatsApp teilen“-Knopf an Protokollen, Aufgaben, Events und Einkaufslisten.
+- **Nutzbar auf Tablet/Rechner** (Hauptnutzung in der Sitzung) **und Handy** (nachschauen, abhaken), als normale Webanwendung im Browser, ohne Installation.
 
 ### Nicht-Ziele (vorerst)
 
@@ -61,7 +61,7 @@ Kernidee: Auf einen Blick sehen, **was als Nächstes ansteht** (Spiele, Events),
 | **Vorstand** | Alles: Dashboard, Protokolle, Aufgaben, Events, Spiele, Einkäufe, Chatbot. Kann Personen einladen. |
 | **Mitwirkende** | Nur Events/Spiele, zu denen sie eingeladen wurden: deren Infos, Aufgaben und Einkaufslisten. Können eigene Aufgaben abhaken und Einkaufspositionen bearbeiten. Keine Protokolle, kein Chatbot, keine anderen Events. |
 | **Aufgaben-Zugang** („light“) | Nur die eigenen Aufgaben: Titel, Beschreibung, Fälligkeit, Bezug (z. B. „Heimspiel 1. Herren“). Kann sie abhaken. Sonst nichts. Gedacht für Dritte wie Platzwart oder Trainer. |
-| **Ohne Zugang** | Steht nur in der Personenliste. Kann Aufgaben zugewiesen bekommen, erfährt davon über den WhatsApp-Teilen-Knopf. Kein Push. |
+| **Ohne Zugang** | Steht nur in der Personenliste. Kann Aufgaben zugewiesen bekommen, erfährt davon über den WhatsApp-Teilen-Knopf. Keine E-Mail-Benachrichtigung. |
 
 - Jedes Vorstandsmitglied kann einladen (per E-Mail-Link). Eingeladene landen direkt im zugehörigen Event/Spiel.
 - Anmeldung per E-Mail-Link (Magic Link), keine Passwörter.
@@ -84,11 +84,12 @@ Gewählt wurde A, weil es am besten zu „kostenlos und wenig Pflege“ passt. E
 ### Vom Nutzer entschieden
 
 - Ansatz A (Cloud-Bausteine mit Gratis-Kontingent).
+- Reine Webanwendung im Browser, keine installierbare App.
 - Rollen: Vorstand und eingeladene Mitwirkende für bestimmte Bereiche (Events); dazu ein Aufgaben-Zugang für Dritte (siehe unten).
 - KI für Protokolle (Zusammenfassung, Aufgaben zuordnen) und ein integrierter Chatbot.
 - Rechnungsfreigaben vorerst nicht.
 - Tablet/Rechner für Sitzungen, Handy muss ebenfalls gut funktionieren.
-- Benachrichtigungen per Push + WhatsApp-Teilen-Knopf; offizielle WhatsApp-Anbindung als späterer Ausbauschritt.
+- Benachrichtigungen per E-Mail + WhatsApp-Teilen-Knopf; offizielle WhatsApp-Anbindung als späterer Ausbauschritt.
 - Anmeldemails kommen über das Vereinspostfach bei 1&1.
 - Der Verein trägt die KI-Kosten, gedeckelt bei 5 € im Monat.
 - Aufgaben dürfen auch an Dritte gehen; dafür gibt es einen Aufgaben-Zugang, der nur die eigenen Aufgaben zeigt.
@@ -97,7 +98,7 @@ Gewählt wurde A, weil es am besten zu „kostenlos und wenig Pflege“ passt. E
 
 ### Calls des Designers (vom Nutzer korrigierbar)
 
-- **Backend:** Supabase (Postgres, Auth mit Magic Link, Storage für Uploads, Row Level Security, Edge Functions, `pg_cron`), Region Frankfurt (eu-central-1).
+- **Backend:** Supabase (Postgres, Auth mit Magic Link, Storage für Uploads, Row Level Security, Edge Functions, `pg_cron`), Region Irland (eu-west-1).
 - **Frontend:** Single-Page-App mit React + TypeScript + Vite, Tailwind CSS, shadcn/ui-Komponenten. Hosting auf Cloudflare Pages (kostenlos, auch für Vereinsnutzung zulässig).
 - **KI:** Mistral (La Plateforme, EU-Hosting). Aufrufe ausschließlich serverseitig über Supabase Edge Functions; der API-Schlüssel liegt nur dort.
 - **Eigenes Repository** für den Planner, getrennt von der Website (eigener Lebenszyklus, eigenes Deployment). Der Ordner `Vereins Planner` wird dazu ein eigenständiges Git-Repo.
@@ -108,14 +109,14 @@ Gewählt wurde A, weil es am besten zu „kostenlos und wenig Pflege“ passt. E
 - **fussball.de-Import:** Täglicher Job liest die Spielpläne der vier Mannschaften von den öffentlichen fussball.de-Teamseiten (Datum, Uhrzeit, Gegner, Heim/Auswärts, Spielort). Ergebnisse werden nicht benötigt. Importierte Spiele werden per fussball.de-Spielkennung aktualisiert, nicht dupliziert. Fällt der Import aus, können Spiele von Hand angelegt/korrigiert werden; manuelle Korrekturen werden vom Import nicht überschrieben. Volleyball und Turnen: nur manuell.
 - **Supabase-Pause verhindern:** täglicher Aufruf (z. B. via Cloudflare Cron Trigger oder GitHub Actions), idealerweise derselbe Job wie der Spielplan-Import.
 - **Protokoll-Uploads:** Word (.docx) und PDF werden in Text umgewandelt, Fotos per Mistral-OCR bzw. Vision-Modell gelesen. Originaldatei bleibt im Storage.
-- **Benachrichtigungen:** Web Push (VAPID) aus einer Edge Function. Der Versand ist hinter einer schmalen Schnittstelle gekapselt, damit WhatsApp später als weiterer Kanal ergänzt werden kann. Auf iOS funktioniert Web Push nur, wenn die App zum Home-Bildschirm hinzugefügt wurde – die App weist darauf hin.
+- **Benachrichtigungen:** E-Mail über das Vereinspostfach, verschickt aus einer Edge Function. Der Versand ist hinter einer schmalen Schnittstelle gekapselt, damit WhatsApp später als weiterer Kanal ergänzt werden kann.
 - **WhatsApp-Teilen:** `https://wa.me/?text=…` mit vorformatiertem Text und Link in den Planner.
 - **Sprache der Oberfläche:** Deutsch.
 - **Mailversand:** Supabase Auth verschickt über eigenes SMTP mit dem 1&1-Postfach (IONOS-SMTP-Server). Zugangsdaten liegen nur in den Supabase-Einstellungen, nie im Code. Sendelimits des Postfachs prüft der Builder; bei einem Verein mit wenigen Dutzend Mails im Monat sind sie voraussichtlich kein Thema.
 - **KI-Obergrenze:** Zusätzlich zu einem Ausgabenlimit im Mistral-Konto (falls angeboten) zählt die App die verbrauchten Tokens pro Monat. Ist das Budget von 5 € erreicht, sind die KI-Funktionen bis zum Monatsende gesperrt und die App sagt das deutlich; alles andere funktioniert weiter.
 - **Aufgaben-Zugang:** Anmeldung wie alle per E-Mail-Link. Der Zugang bleibt bestehen, solange die Person offene Aufgaben hat, und endet 30 Tage nach der letzten erledigten Aufgabe. Ansicht wie die Handy-Seite „Aufgaben“, nur mit den eigenen Einträgen.
 - **Mitwirkende:** Zugang endet 30 Tage nach dem letzten Event/Spiel, zu dem sie eingeladen sind. Sie sehen die Namen der anderen Beteiligten, aber keine E-Mail-Adressen, und haken nur eigene Aufgaben und Einkäufe ab.
-- **Push-Inhalt:** Nur Aufgabentitel und Fälligkeit, keine Protokollinhalte, weil Sperrbildschirme mitlesen.
+- **Mail-Inhalt:** Nur Aufgabentitel, Fälligkeit und Link in den Planner, keine Protokollinhalte.
 - **Entwürfe:** Der Protokoll-Editor speichert laufend; zusätzlich hält der Browser einen lokalen Entwurf, falls das WLAN kurz wegbricht. Ein echter Offline-Modus ist das nicht.
 - **Backup:** Supabase Free hat keine Sicherungen. Ein wöchentlicher Job (z. B. GitHub Actions) erstellt einen verschlüsselten Datenbank-Export und legt ihn bei einem Speicher mit EU-Standort ab (z. B. Cloudflare R2 mit EU-Jurisdiktion, im Gratis-Kontingent).
 
@@ -156,13 +157,13 @@ Liste aller Personen mit Name, E-Mail (optional bei Personen ohne Zugang) und Zu
 
 Die Reihenfolge liefert früh Nutzen und hebt die KI auf ein stabiles Datenfundament:
 
-1. **Fundament:** Repo, Supabase-Projekt, Anmeldung mit Mailversand über das 1&1-Postfach, Rollen, Personen, Dashboard-Gerüst, PWA, wöchentliches Backup.
+1. **Fundament:** Repo, Supabase-Projekt, Anmeldung mit Mailversand über das 1&1-Postfach, Rollen, Personen, Dashboard-Gerüst, wöchentliches Backup.
 2. **Aufgaben & offene Punkte**, inkl. Aufgaben-Zugang und Personen ohne Zugang.
 3. **Events, Einkaufslisten, Mitwirkende einladen.**
 4. **Spiele:** manuelle Pflege, fussball.de-Import, Spielplan-Abgleich, Spiele planbar machen.
 5. **Sitzungen & Protokolle** inkl. Upload, KI-Auswertung mit Bestätigung und KI-Budget.
 6. **Chatbot** (lesend).
-7. **Benachrichtigungen:** Web Push, WhatsApp-Teilen-Knopf.
+7. **Benachrichtigungen:** E-Mail, WhatsApp-Teilen-Knopf.
 
 Später (nicht Teil dieses Designs): offizielle WhatsApp-Anbindung inkl. Chatbot in WhatsApp, schreibender Chatbot, KI-Vorschläge für Einkaufslisten aus früheren Events, Rechnungsfreigaben.
 

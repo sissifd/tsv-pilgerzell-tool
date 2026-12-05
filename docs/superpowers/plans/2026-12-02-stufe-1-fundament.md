@@ -2,19 +2,21 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ein lauffähiger, installierbarer Planner, in den sich eingeladene Personen per E-Mail-Link anmelden. Der Vorstand verwaltet darin Personen und Zugänge und sieht ein Dashboard-Gerüst im abgenommenen Design.
+**Goal:** Ein lauffähiger Planner im Browser, in den sich eingeladene Personen per E-Mail-Link anmelden. Der Vorstand verwaltet darin Personen und Zugänge und sieht ein Dashboard-Gerüst im abgenommenen Design.
 
 **Architecture:** React-SPA (Vite, TypeScript, Tailwind v4, shadcn/ui) spricht direkt mit Supabase. Rechte werden ausschließlich per Row Level Security in Postgres durchgesetzt. Alles, was den Service-Role-Schlüssel braucht (Einladen), läuft in einer Edge Function. GitHub Actions übernehmen CI, den täglichen Keep-alive-Aufruf und das wöchentliche verschlüsselte Backup. Cloudflare Pages hostet die App.
 
-**Tech Stack:** Node 26 (LTS), Vite 8.3.8, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5 (`@tailwindcss/vite` 4.3.5), shadcn/ui (CLI), react-router 8.5.1, @supabase/supabase-js 2.119.0, Supabase CLI 3.2.0 (lokal mit Docker), Vitest 5.1.0, @testing-library/react 16.3.3, @testing-library/jest-dom 7.0.1, @testing-library/user-event 14.6.12, jsdom 31.0.1, vite-plugin-pwa 2.0.0, @phosphor-icons/react 2.1.10, @fontsource/geist 5.3.0, @fontsource-variable/bricolage-grotesque 5.3.0, Deno (für Edge-Function-Tests), pgTAP über `supabase test db`.
+**Tech Stack:** Node 26 (LTS), Vite 8.3.8, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5 (`@tailwindcss/vite` 4.3.5), shadcn/ui (CLI), react-router 8.5.1, @supabase/supabase-js 2.119.0, Supabase CLI 3.2.0, Vitest 5.1.0, @testing-library/react 16.3.3, @testing-library/jest-dom 7.0.1, @testing-library/user-event 14.6.12, jsdom 31.0.1, @phosphor-icons/react 2.1.10, @fontsource/geist 5.3.0, @fontsource-variable/bricolage-grotesque 5.3.0, Deno (für Edge-Function-Tests), pgTAP über `supabase test db`.
 
 **Spec:** `docs/superpowers/specs/2026-12-02-vereins-planner-design.md` (Abschnitte 3, 4, 6, 7 „Dashboard“ und „Personen“, 8 Stufe 1, 9). Visuelle Vorlage: `docs/design/canvas/` (Artboards `Login`, `Main`, `Mitwirkende`, `Personen`, `Mobil`, `Sidebar`) und `docs/design/tokens.css`.
 
 ## Global Constraints
 
+- Kein Docker auf dem Entwicklungsrechner. Datenbanktests (`supabase db start`, `supabase test db`) laufen ausschließlich in GitHub Actions (`ci.yml`, angelegt in Task 2). Wo ein Task diese Befehle lokal nennt, gilt: pushen und den CI-Lauf prüfen. Migrationen gehen erst nach grünem CI-Lauf mit `supabase db push` ins Projekt in Irland.
+
 - Versionen exakt wie im Tech Stack pinnen (`npm install --save-exact`), `package-lock.json` committen. Jede Version ist mindestens zwei Wochen alt (Stand 2.12.2026); vor einem Update dieselbe Regel anwenden.
 - `.nvmrc` mit `26`.
-- Supabase-Region Frankfurt (`eu-central-1`). Keine Daten und keine Aufrufe außerhalb der EU.
+- Supabase-Region Irland (`eu-west-1`). Keine Daten und keine Aufrufe außerhalb der EU.
 - Geheimnisse nur in Umgebungsvariablen, Supabase-Secrets oder GitHub-Secrets. Im Frontend nur `VITE_SUPABASE_URL` und `VITE_SUPABASE_ANON_KEY`. Keine E-Mail-Adressen, Tokens oder Schlüssel in Logs.
 - Oberfläche auf Deutsch, normale deutsche Groß-/Kleinschreibung (keine englische Title-Case-Regel). Keine Großbuchstaben-Labels, keine „→“-Pfeile, keine „·“-Trenner, keine Gedankenstriche als Gestaltungselement.
 - Design: Tokens, Schriften, Rundungen, Doppelrand, Knöpfe, Navigation und Bewegung exakt nach Spec Abschnitt 9 und `docs/design/tokens.css`. Icons nur aus `@phosphor-icons/react` mit `weight="light"`. Schriften selbst gehostet über Fontsource, nicht über Google Fonts.
@@ -39,7 +41,7 @@
 Vereins Planner/
   .nvmrc, package.json, vite.config.ts, tsconfig*.json, eslint.config.js, components.json, index.html
   .github/workflows/ci.yml, keepalive.yml, backup.yml
-  public/icons/ (PWA-Icons), public/_redirects (SPA-Fallback für Cloudflare Pages)
+  public/_redirects (SPA-Fallback für Cloudflare Pages)
   src/
     main.tsx, App.tsx, routes.tsx
     styles/tokens.css            Tokens aus docs/design/tokens.css als Tailwind-@theme + Dunkelmodus
@@ -244,27 +246,10 @@ it('rendert Link mit Icon im eigenen Kreis', () => {
 - [ ] **Step 4:** Tests PASS; manuell lokal: Aufgaben-Zugang einladen, Mail in Mailpit öffnen, Anmeldung zeigt nur „Meine Aufgaben“.
 - [ ] **Step 5: Commit** `git commit -m "Add people management and invitations"`
 
-### Task 8: Installierbare App (PWA)
+### Task 8: Betrieb – CI, Keep-alive, Backup, Deployment, README
 
 **Files:**
-- Modify: `vite.config.ts`
-- Create: `public/icons/icon-192.png`, `public/icons/icon-512.png`, `public/icons/maskable-512.png`, `public/icons/apple-touch-icon.png`, `public/_redirects`
-- Test: `src/pwa.test.ts`
-
-**Interfaces:**
-- Produces: Web-App-Manifest mit `name: "TSV Pilgerzell Planner"`, `short_name: "Planner"`, `lang: "de"`, `start_url: "/"`, `display: "standalone"`, `background_color: "#EEF0F3"`, `theme_color: "#1A2C4E"`, Icons aus `public/icons`. Service Worker per `vite-plugin-pwa` mit `registerType: 'autoUpdate'`; Supabase-Aufrufe (`/rest/`, `/auth/`, `/functions/`) werden nie gecacht. `public/_redirects`: `/* /index.html 200`.
-- Icon: Bordeaux-Quadrat mit weißem „P“ in Bricolage Grotesque wie im Artboard `Sidebar`.
-
-- [ ] **Step 1: Failing Test:** `src/pwa.test.ts` importiert die exportierte Manifest-Konfiguration aus `vite.config.ts` (als benannter Export `manifest`) und prüft `name`, `lang`, `display`, `theme_color` sowie, dass die Runtime-Caching-Regeln keine URL mit `supabase.co` abdecken.
-- [ ] **Step 2:** `npx vitest run src/pwa.test.ts` → FAIL.
-- [ ] **Step 3:** Konfiguration und Icons anlegen.
-- [ ] **Step 4:** Test PASS; `npm run build && npx vite preview`; Lighthouse-Check „Installable“ grün.
-- [ ] **Step 5: Commit** `git commit -m "Make the planner installable as a PWA"`
-
-### Task 9: Betrieb – CI, Keep-alive, Backup, Deployment, README
-
-**Files:**
-- Create: `.github/workflows/ci.yml`, `.github/workflows/keepalive.yml`, `.github/workflows/backup.yml`, `README.md`
+- Create: `.github/workflows/ci.yml`, `.github/workflows/keepalive.yml`, `.github/workflows/backup.yml`, `README.md`, `public/_redirects` (Inhalt `/* /index.html 200`)
 
 **Interfaces:**
 - Consumes: `public.ping()` (Task 3).
@@ -272,7 +257,7 @@ it('rendert Link mit Icon im eigenen Kreis', () => {
 - `keepalive.yml`: täglich 05:17 UTC; `curl --fail` auf `$SUPABASE_URL/rest/v1/rpc/ping` mit `apikey: $SUPABASE_ANON_KEY` (GitHub-Secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY`). Schlägt der Aufruf fehl, scheitert der Workflow sichtbar.
 - `backup.yml`: sonntags 03:41 UTC und manuell auslösbar; `supabase db dump --db-url "$SUPABASE_DB_URL"` für Schema und Daten, `gpg --batch --symmetric --cipher-algo AES256 --passphrase "$BACKUP_PASSPHRASE"`, Upload nach Cloudflare R2 (Bucket mit EU-Jurisdiktion) über die S3-API mit `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`, `R2_BUCKET`. Dateiname `planner-YYYY-MM-DD.sql.gpg`. Nichts davon landet im Log.
 - `README.md`: lokale Entwicklung (Node 26, Docker, `supabase start`, `.env.local`), Tests, sowie die einmalige Einrichtung durch Christian:
-  1. Supabase-Projekt in Frankfurt anlegen, Migrationen mit `supabase db push` einspielen, ersten Vorstand per SQL anlegen (Insert in `people` mit eigener E-Mail und `access='vorstand'`).
+  1. Supabase-Projekt in Irland anlegen, Migrationen mit `supabase db push` einspielen, ersten Vorstand per SQL anlegen (Insert in `people` mit eigener E-Mail und `access='vorstand'`).
   2. Auth: Signups aus, Site-URL und Redirect auf die Pages-Domain, eigenes SMTP mit dem 1&1-Postfach (Host, Port und Verschlüsselung laut IONOS-Hilfe, Absender = Vereinsadresse), deutsche Mailvorlagen aus `config.toml` übernehmen, Sendelimit des Postfachs prüfen.
   3. `supabase functions deploy invite-person`.
   4. Cloudflare Pages mit dem GitHub-Repo verbinden, Build `npm run build`, Ausgabe `dist`, Umgebungsvariablen `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
@@ -294,4 +279,4 @@ Jede Stufe bekommt einen eigenen Plan, wenn die vorherige läuft. Sie bauen auf 
 4. Spiele: manuelle Pflege, täglicher fussball.de-Import (mit dem Keep-alive zusammengelegt), Spielplan-Abgleich, Spiele planbar.
 5. Sitzungen und Protokolle mit Upload, KI-Auswertung mit Bestätigung, lokaler Entwurfssicherung und KI-Budget von 5 € im Monat.
 6. Chatbot (nur lesend, mit den Rechten des angemeldeten Nutzers).
-7. Benachrichtigungen: Web Push (nur Titel und Fälligkeit) und WhatsApp-Teilen-Knopf.
+7. Benachrichtigungen: E-Mail (nur Titel, Fälligkeit und Link) und WhatsApp-Teilen-Knopf.
