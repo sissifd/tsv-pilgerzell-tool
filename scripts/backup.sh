@@ -16,7 +16,8 @@ encrypt() {
 }
 
 dump -f "$plain/schema.sql"
-dump --data-only --use-copy -f "$plain/data.sql"
+# in die beiden internen Tabellen des Speicherdienstes darf beim Wiederherstellen niemand schreiben
+dump --data-only --use-copy -x storage.buckets_vectors -x storage.vector_indexes -f "$plain/data.sql"
 # ohne Auslöser laden, sonst verändern sie die wiederhergestellten Zeilen
 { echo 'SET session_replication_role = replica;'; cat "$plain/data.sql"; } >"$plain/restore.sql"
 
