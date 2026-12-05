@@ -34,3 +34,15 @@ jobs:
       - run: npm ci
       - run: npx supabase db start
       - run: npx supabase test db
+
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx supabase start
+      - run: bash supabase/tests/signup_disabled.sh
