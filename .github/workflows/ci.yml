@@ -48,6 +48,7 @@ jobs:
       - run: bash supabase/tests/signup_disabled.sh
       - run: bash supabase/tests/invite_person.sh
       - run: bash supabase/tests/magic_link.sh
+      - run: bash supabase/tests/backup.sh
 
   functions:
     runs-on: ubuntu-latest
