@@ -6,7 +6,7 @@
 
 **Architecture:** React-SPA (Vite, TypeScript, Tailwind v4, shadcn/ui) spricht direkt mit Supabase. Rechte werden ausschließlich per Row Level Security in Postgres durchgesetzt. Alles, was den Service-Role-Schlüssel braucht (Einladen), läuft in einer Edge Function. GitHub Actions übernehmen CI, den täglichen Keep-alive-Aufruf und das wöchentliche verschlüsselte Backup. Cloudflare Pages hostet die App.
 
-**Tech Stack:** Node 26 (LTS), Vite 8.3.8, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5 (`@tailwindcss/vite` 4.3.5), shadcn/ui (CLI), react-router 8.5.1, @supabase/supabase-js 2.119.0, Supabase CLI 3.2.0 (lokal mit Docker), Vitest 5.1.0, @testing-library/react 16.3.3, @testing-library/jest-dom 7.0.1, @testing-library/user-event 14.6.12, jsdom 31.0.1, @phosphor-icons/react 2.1.10, @fontsource/geist 5.3.0, @fontsource-variable/bricolage-grotesque 5.3.0, Deno (für Edge-Function-Tests), pgTAP über `supabase test db`.
+**Tech Stack:** Node 26 (LTS), Vite 8.3.8, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5 (`@tailwindcss/vite` 4.3.5), shadcn/ui (CLI), react-router 8.5.1, @supabase/supabase-js 2.119.0, Supabase CLI 3.2.0 (lokal mit Docker), Vitest 5.1.0, @testing-library/react 16.3.3, @testing-library/jest-dom 7.0.1, @testing-library/user-event 14.6.12, jsdom 31.0.1, @phosphor-icons/react 2.1.10, @fontsource/geist 5.3.0, @fontsource-variable/bricolage-grotesque 5.3.0, Deno (für Edge-Function-Tests), pgTAP über `supabase test db`.
 
 **Spec:** `docs/superpowers/specs/2026-12-02-vereins-planner-design.md` (Abschnitte 3, 4, 6, 7 „Dashboard“ und „Personen“, 8 Stufe 1, 9). Visuelle Vorlage: `docs/design/canvas/` (Artboards `Login`, `Main`, `Mitwirkende`, `Personen`, `Mobil`, `Sidebar`) und `docs/design/tokens.css`.
 
