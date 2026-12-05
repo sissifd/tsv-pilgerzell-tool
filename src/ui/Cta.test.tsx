@@ -16,3 +16,10 @@ it('ist ohne href ein Knopf, der onClick auslöst', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Weiter' }))
   expect(onClick).toHaveBeenCalledOnce()
 })
+
+it('kann ein Formular absenden und gesperrt werden', () => {
+  render(<Cta icon="arrow" type="submit" disabled>Senden</Cta>)
+  const button = screen.getByRole('button', { name: 'Senden' })
+  expect(button).toHaveAttribute('type', 'submit')
+  expect(button).toBeDisabled()
+})

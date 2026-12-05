@@ -47,6 +47,7 @@ jobs:
       - run: npx supabase start
       - run: bash supabase/tests/signup_disabled.sh
       - run: bash supabase/tests/invite_person.sh
+      - run: bash supabase/tests/magic_link.sh
 
   functions:
     runs-on: ubuntu-latest

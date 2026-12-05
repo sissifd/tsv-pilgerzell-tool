@@ -5,11 +5,12 @@ import { Link } from 'react-router'
 const icons = { plus: PlusIcon, arrow: ArrowRightIcon }
 
 type CtaProps = { icon: keyof typeof icons; children: ReactNode } & (
-  | { href: string; onClick?: never }
-  | { href?: never; onClick: () => void }
+  | { href: string; onClick?: never; type?: never; disabled?: never }
+  | { href?: never; onClick: () => void; type?: never; disabled?: boolean }
+  | { href?: never; onClick?: never; type: 'submit'; disabled?: boolean }
 )
 
-export function Cta({ icon, children, href, onClick }: CtaProps) {
+export function Cta({ icon, children, href, onClick, type, disabled }: CtaProps) {
   const Icon = icons[icon]
   const content = (
     <>
@@ -22,5 +23,5 @@ export function Cta({ icon, children, href, onClick }: CtaProps) {
   if (href !== undefined) {
     return <Link className="cta" to={href}>{content}</Link>
   }
-  return <button type="button" className="cta" onClick={onClick}>{content}</button>
+  return <button type={type ?? 'button'} className="cta" onClick={onClick} disabled={disabled}>{content}</button>
 }

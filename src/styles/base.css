@@ -20,6 +20,7 @@
 @layer components {
   .cta{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 6px 0 20px;border-radius:999px;border:0;background:var(--accent);color:var(--on-dark);font:600 15px var(--font-text);text-decoration:none;cursor:pointer;white-space:nowrap}
   .cta:hover{background:var(--accent-hover);color:var(--on-dark)}
+  .cta:disabled{opacity:.5;pointer-events:none}
   .cta-i{width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;transition:transform .5s var(--ease)}
   .cta:hover .cta-i{transform:translate(2px,-1px) scale(1.05)}
 }
