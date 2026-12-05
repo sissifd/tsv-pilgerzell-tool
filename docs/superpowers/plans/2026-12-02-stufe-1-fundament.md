@@ -12,11 +12,11 @@
 
 ## Global Constraints
 
-- Kein Docker auf dem Entwicklungsrechner. Datenbanktests (`supabase db start`, `supabase test db`) laufen ausschließlich in GitHub Actions (`ci.yml`, angelegt in Task 2). Wo ein Task diese Befehle lokal nennt, gilt: pushen und den CI-Lauf prüfen. Migrationen gehen erst nach grünem CI-Lauf mit `supabase db push` ins Projekt in Frankfurt.
+- Kein Docker auf dem Entwicklungsrechner. Datenbanktests (`supabase db start`, `supabase test db`) laufen ausschließlich in GitHub Actions (`ci.yml`, angelegt in Task 2). Wo ein Task diese Befehle lokal nennt, gilt: pushen und den CI-Lauf prüfen. Migrationen gehen erst nach grünem CI-Lauf mit `supabase db push` ins Projekt in Irland.
 
 - Versionen exakt wie im Tech Stack pinnen (`npm install --save-exact`), `package-lock.json` committen. Jede Version ist mindestens zwei Wochen alt (Stand 2.12.2026); vor einem Update dieselbe Regel anwenden.
 - `.nvmrc` mit `26`.
-- Supabase-Region Frankfurt (`eu-central-1`). Keine Daten und keine Aufrufe außerhalb der EU.
+- Supabase-Region Irland (`eu-west-1`). Keine Daten und keine Aufrufe außerhalb der EU.
 - Geheimnisse nur in Umgebungsvariablen, Supabase-Secrets oder GitHub-Secrets. Im Frontend nur `VITE_SUPABASE_URL` und `VITE_SUPABASE_ANON_KEY`. Keine E-Mail-Adressen, Tokens oder Schlüssel in Logs.
 - Oberfläche auf Deutsch, normale deutsche Groß-/Kleinschreibung (keine englische Title-Case-Regel). Keine Großbuchstaben-Labels, keine „→“-Pfeile, keine „·“-Trenner, keine Gedankenstriche als Gestaltungselement.
 - Design: Tokens, Schriften, Rundungen, Doppelrand, Knöpfe, Navigation und Bewegung exakt nach Spec Abschnitt 9 und `docs/design/tokens.css`. Icons nur aus `@phosphor-icons/react` mit `weight="light"`. Schriften selbst gehostet über Fontsource, nicht über Google Fonts.
@@ -257,7 +257,7 @@ it('rendert Link mit Icon im eigenen Kreis', () => {
 - `keepalive.yml`: täglich 05:17 UTC; `curl --fail` auf `$SUPABASE_URL/rest/v1/rpc/ping` mit `apikey: $SUPABASE_ANON_KEY` (GitHub-Secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY`). Schlägt der Aufruf fehl, scheitert der Workflow sichtbar.
 - `backup.yml`: sonntags 03:41 UTC und manuell auslösbar; `supabase db dump --db-url "$SUPABASE_DB_URL"` für Schema und Daten, `gpg --batch --symmetric --cipher-algo AES256 --passphrase "$BACKUP_PASSPHRASE"`, Upload nach Cloudflare R2 (Bucket mit EU-Jurisdiktion) über die S3-API mit `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`, `R2_BUCKET`. Dateiname `planner-YYYY-MM-DD.sql.gpg`. Nichts davon landet im Log.
 - `README.md`: lokale Entwicklung (Node 26, Docker, `supabase start`, `.env.local`), Tests, sowie die einmalige Einrichtung durch Christian:
-  1. Supabase-Projekt in Frankfurt anlegen, Migrationen mit `supabase db push` einspielen, ersten Vorstand per SQL anlegen (Insert in `people` mit eigener E-Mail und `access='vorstand'`).
+  1. Supabase-Projekt in Irland anlegen, Migrationen mit `supabase db push` einspielen, ersten Vorstand per SQL anlegen (Insert in `people` mit eigener E-Mail und `access='vorstand'`).
   2. Auth: Signups aus, Site-URL und Redirect auf die Pages-Domain, eigenes SMTP mit dem 1&1-Postfach (Host, Port und Verschlüsselung laut IONOS-Hilfe, Absender = Vereinsadresse), deutsche Mailvorlagen aus `config.toml` übernehmen, Sendelimit des Postfachs prüfen.
   3. `supabase functions deploy invite-person`.
   4. Cloudflare Pages mit dem GitHub-Repo verbinden, Build `npm run build`, Ausgabe `dist`, Umgebungsvariablen `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.

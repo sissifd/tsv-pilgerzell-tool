@@ -98,7 +98,7 @@ Gewählt wurde A, weil es am besten zu „kostenlos und wenig Pflege“ passt. E
 
 ### Calls des Designers (vom Nutzer korrigierbar)
 
-- **Backend:** Supabase (Postgres, Auth mit Magic Link, Storage für Uploads, Row Level Security, Edge Functions, `pg_cron`), Region Frankfurt (eu-central-1).
+- **Backend:** Supabase (Postgres, Auth mit Magic Link, Storage für Uploads, Row Level Security, Edge Functions, `pg_cron`), Region Irland (eu-west-1).
 - **Frontend:** Single-Page-App mit React + TypeScript + Vite, Tailwind CSS, shadcn/ui-Komponenten. Hosting auf Cloudflare Pages (kostenlos, auch für Vereinsnutzung zulässig).
 - **KI:** Mistral (La Plateforme, EU-Hosting). Aufrufe ausschließlich serverseitig über Supabase Edge Functions; der API-Schlüssel liegt nur dort.
 - **Eigenes Repository** für den Planner, getrennt von der Website (eigener Lebenszyklus, eigenes Deployment). Der Ordner `Vereins Planner` wird dazu ein eigenständiges Git-Repo.
