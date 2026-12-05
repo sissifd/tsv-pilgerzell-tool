@@ -7,6 +7,7 @@ import { DashboardPage } from '@/dashboard/DashboardPage'
 import { AppShell } from '@/layout/AppShell'
 import { pages, upcomingPages } from '@/layout/navigation'
 import type { AccessLevel } from '@/lib/types'
+import { PeoplePage } from '@/people/PeoplePage'
 import { EmptyState } from '@/ui/EmptyState'
 import { Panel } from '@/ui/Panel'
 
@@ -38,10 +39,7 @@ export function AppRoutes() {
       {upcomingPages.map(({ path, label }) => (
         <Route key={path} path={path} element={page(['vorstand'], <Unbuilt heading={label} title="Kommt bald" text="An dieser Seite wird noch gebaut." />)} />
       ))}
-      <Route
-        path={pages.people.path}
-        element={page(['vorstand'], <Unbuilt heading={pages.people.label} title="Noch im Aufbau" text="Personen und Einladungen folgen als Nächstes." />)}
-      />
+      <Route path={pages.people.path} element={page(['vorstand'], <PeoplePage />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

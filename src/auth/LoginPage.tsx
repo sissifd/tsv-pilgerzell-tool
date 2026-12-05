@@ -2,6 +2,8 @@ import { isAuthApiError, type AuthError } from '@supabase/supabase-js'
 import { useRef, useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router'
 import { SkipLink } from '@/layout/SkipLink'
+import { isEmail } from '@/lib/email'
+import { messages as shared } from '@/lib/messages'
 import { supabase } from '@/lib/supabase'
 import { Cta } from '@/ui/Cta'
 import { Input } from '@/ui/input'
@@ -17,8 +19,8 @@ function isFailure(error: AuthError | null) {
 
 const messages = {
   sent: 'Wenn diese Adresse freigeschaltet ist, kommt gleich eine Mail mit deinem Anmeldelink.',
-  failed: 'Das hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.',
-  invalid: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+  failed: shared.network,
+  invalid: shared.invalidEmail,
 }
 
 export function LoginPage() {
@@ -31,7 +33,7 @@ export function LoginPage() {
   async function send(event: FormEvent) {
     event.preventDefault()
     const email = field.current?.value.trim() ?? ''
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!isEmail(email)) {
       setState('invalid')
       field.current?.focus()
       return

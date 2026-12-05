@@ -27,8 +27,24 @@ expect 403 "$ANON_KEY" "$invitation"
 expect 201 "$jwt" "$invitation"
 expect 409 "$jwt" "$invitation"
 
-[[ $(sql "select count(*) from public.people where email = 'neu@example.test' and user_id is not null") == 1 ]] ||
-  fail 'Die eingeladene Person ist nicht verknüpft'
-[[ $(curl -sf "$mailpit/api/v1/search?query=to:neu@example.test" | jq -r '.messages[0].Subject') == 'Einladung zum TSV Pilgerzell Planner' ]] ||
+linked() { [[ $(sql "select count(*) from public.people where email = '$1' and user_id is not null") == 1 ]]; }
+mails() { curl -sf "$mailpit/api/v1/search?query=to:$1" | jq -r '.messages_count'; }
+
+linked neu@example.test || fail 'Die eingeladene Person ist nicht verknüpft'
+[[ $(curl -sf "$mailpit/api/v1/search?query=to:neu@example.test" | jq -r '.messages[0].Subject') == 'Dein Anmeldelink für den TSV Pilgerzell Planner' ]] ||
   fail 'Die Einladungsmail fehlt'
+
+# wer den ersten Link verpasst, muss auf der Anmeldeseite einen neuen bekommen
+sleep 2
+curl -sf -o /dev/null -X POST "$API_URL/auth/v1/otp" \
+  -H "apikey: $ANON_KEY" -H 'Content-Type: application/json' \
+  -d '{"email":"neu@example.test","create_user":false}' || fail 'Eingeladene bekommen keinen neuen Link'
+[[ $(mails neu@example.test) == 2 ]] || fail 'Die zweite Mail fehlt'
+
+# entfernt und erneut eingeladen: das alte Konto wird wieder benutzt
+sql "delete from public.people where email = 'neu@example.test'" >/dev/null
+sleep 2
+expect 201 "$jwt" "$invitation"
+linked neu@example.test || fail 'Die erneut eingeladene Person ist nicht verknüpft'
+[[ $(mails neu@example.test) == 3 ]] || fail 'Die Mail zur erneuten Einladung fehlt'
 echo 'Einladen funktioniert'

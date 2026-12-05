@@ -38,9 +38,18 @@ Deno.serve(
       return data
     },
 
+    // not inviteUserByEmail: its accounts stay unconfirmed, and with signup disabled such a person
+    // gets no new link once the first one has expired
     async sendInvite(email, redirectTo) {
-      const { error } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo })
-      if (error) throw error
+      const { error } = await admin.auth.admin.createUser({ email, email_confirm: true })
+      if (error && error.code !== 'email_exists') throw error
+
+      const visitor = createClient(url, anonKey, { auth: serverOnly })
+      const { error: mailError } = await visitor.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: false, emailRedirectTo: redirectTo },
+      })
+      if (mailError) throw mailError
     },
 
     async deletePerson(id) {

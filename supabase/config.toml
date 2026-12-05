@@ -252,10 +252,6 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-[auth.email.template.invite]
-subject = "Einladung zum TSV Pilgerzell Planner"
-content_path = "./supabase/templates/invite.html"
-
 [auth.email.template.magic_link]
 subject = "Dein Anmeldelink für den TSV Pilgerzell Planner"
 content_path = "./supabase/templates/magic_link.html"

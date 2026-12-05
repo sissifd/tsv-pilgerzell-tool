@@ -3,12 +3,12 @@ import { Link, NavLink } from 'react-router'
 import { SignOutButton } from '@/auth/SignOutButton'
 import type { Person } from '@/lib/types'
 import { cn } from '@/lib/utils'
+import { Avatar } from '@/ui/Avatar'
 import { Brand } from './Brand'
 import { sidebarPages } from './navigation'
 
 export function Sidebar({ person }: { person: Person }) {
-  const names = person.fullName.split(/\s+/)
-  const initials = names.map((name) => name[0]).slice(0, 2).join('')
+  const [firstName] = person.fullName.split(/\s+/)
 
   return (
     <div className="sticky top-0 hidden h-dvh w-[276px] flex-none py-3 pl-3 lg:block">
@@ -33,9 +33,9 @@ export function Sidebar({ person }: { person: Person }) {
           </NavLink>
         ))}
         <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-navy-line pt-5">
-          <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-accent-tint text-[13px] font-semibold text-accent-strong">{initials}</span>
+          <Avatar name={person.fullName} />
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate text-sm font-medium text-on-dark">{names[0]}</span>
+            <span className="truncate text-sm font-medium text-on-dark">{firstName}</span>
             <span className="text-xs">Vorstand</span>
           </span>
           <SignOutButton label="Abmelden" className="size-11 bg-transparent px-0 text-on-navy-muted hover:bg-navy-2 hover:text-on-dark">
