@@ -46,3 +46,19 @@ jobs:
       - run: npm ci
       - run: npx supabase start
       - run: bash supabase/tests/signup_disabled.sh
+      - run: bash supabase/tests/invite_person.sh
+
+  functions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: denoland/setup-deno@v2.0.5
+        with:
+          deno-version: 2.9.8
+      - run: npm ci
+      - run: deno test supabase/functions
+      - run: deno check supabase/functions/invite-person/index.ts
