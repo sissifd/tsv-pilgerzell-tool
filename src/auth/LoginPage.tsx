@@ -1,6 +1,7 @@
 import { isAuthApiError, type AuthError } from '@supabase/supabase-js'
 import { useRef, useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router'
+import { SkipLink } from '@/layout/SkipLink'
 import { supabase } from '@/lib/supabase'
 import { Cta } from '@/ui/Cta'
 import { Input } from '@/ui/input'
@@ -45,7 +46,7 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-dvh flex-wrap">
-      <a href="#inhalt" className="skip">Zum Inhalt springen</a>
+      <SkipLink />
       <section className="box-border flex flex-[1_1_420px] flex-col justify-between gap-12 bg-navy p-[clamp(32px,6vw,80px)] text-on-dark">
         <div className="flex items-center gap-3.5">
           <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-inner bg-accent font-display text-[22px] font-semibold">P</span>
@@ -58,7 +59,7 @@ export function LoginPage() {
         <p className="text-[13px] text-on-navy-muted">Seit 1912 gemeinsam in Bewegung</p>
       </section>
 
-      <main id="inhalt" className="flex flex-[1_1_420px] items-center justify-center px-6 py-10">
+      <main id="inhalt" tabIndex={-1} className="flex flex-[1_1_420px] items-center justify-center px-6 py-10">
         <form noValidate onSubmit={(event) => void send(event)} className="flex w-full max-w-[400px] flex-col items-start gap-5">
           <div className="flex flex-col gap-2">
             <h2 className="font-display text-[28px] font-semibold text-heading">Anmelden</h2>
